@@ -1,0 +1,589 @@
+@import "./theme.scss";
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Shrikhand&display=swap");
+@custom-variant dark (&:where(.dark, .dark *));
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+html,
+body,
+#_next {
+  width: 100%;
+  height: 100%;
+}
+
+body {  
+  position: relative;
+background-color: #fff;
+  font-family: "Inter", sans-serif !important;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 48.5%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 420px;
+    opacity: .9;
+    filter: blur(10px);
+    z-index: 2;
+    background: radial-gradient(
+      ellipse at top,
+      rgba(255,255,255,.8),
+      rgba(255,255,255,.45) 30%,
+      rgba(255,255,255,.15) 70%,
+      transparent
+    );
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 30%;
+    width: 600px;
+    height: 100px;
+    background: url("../assets/icons/upper_scale_dotess.png") repeat;
+    z-index: 9;
+  }
+}
+.dark{
+body{
+  background: $dark;
+}
+}
+
+button {
+  cursor: pointer;
+  overflow: hidden;
+}
+
+h1 {
+  font: 400 1rem "Shrikhand", serif;
+  font-size: 50px;
+}
+.banner-section {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 300px);
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -64px;
+    height: 116%;
+    @include glass-light;
+  }
+ z-index: 1;
+  &::after {
+    left: 0;
+    width: 100%;
+  }
+
+  &::before {
+    left: 220px;
+    right: 220px;
+  }
+}
+
+.banner-center-content {
+  position: relative;
+    border-radius: 50%;
+    width: 650px;
+    height: 500px;
+    position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -186px 0 0;
+    @include glass-light;
+    z-index: 1;
+  }
+}
+.dark{
+  .banner-section {
+  @extend.banner-section;
+  &::before,
+  &::after {
+    content: "";
+
+    @include glass;
+  }
+
+
+
+}
+
+.banner-center-content {
+ @extend.banner-center-content;
+
+  &::after {
+
+    @include glass;
+  }
+}
+}
+
+
+.banner-inner-content {
+  position: relative;
+  z-index: 99;
+}
+
+.car-specs {
+  @include flex-center;
+  gap: 10px;
+}
+
+.left,
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.left {
+  align-items: flex-end;
+}
+
+.right {
+  align-items: flex-start;
+}
+
+.center-img-wrapper {
+  @include circle(300px);
+  padding: 2px;
+  background: linear-gradient(175deg,#D7D7D7,#222);
+  box-shadow:
+    0 11px 24px rgba(230,230,230,.2),
+    0 43px 43px rgba(230,230,230,.17),
+    0 98px 59px rgba(230,230,230,.1),
+    0 174px 69px rgba(230,230,230,.03);
+}
+
+.center-img {
+  @include circle(100%);
+  overflow: hidden;
+  background: #111;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.roadmap {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 207px;
+  z-index: 999;
+  @include flex-center;
+
+  .svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 220px;
+  }
+
+  .marker {
+    position: absolute;
+    transform: translate(-10%, -9%);
+    @include flex-center;
+    flex-direction: column;
+
+    .dot {
+      @include circle(18px);
+      background: #8d8d8d;
+      border: 4px solid #2f2f2f;
+      transition: .3s;
+    }
+
+    .line {
+      width: 1px;
+      height: 20px;
+      margin-top: 8px;
+      border: 1px dashed #CECECE80;
+    }
+
+    .text {
+      margin-top: 14px;
+      text-align: center;
+
+    }
+
+    &.active .dot {
+      background: $primary;
+      border-color: #730000;
+      box-shadow: 0 0 12px $primary;
+    }
+
+    &.active span {
+      color: $white;
+    }
+  }
+}
+
+.sidebar-left {
+  position: relative;
+  z-index: 999;
+
+  .icon-box {
+    @include flex-center;
+    @include circle(50px);
+    border: 1px solid;
+    background: #000;
+    box-shadow: inset 0 4px 8px rgba(246,247,255,.22);
+
+    &:hover {
+      background: $primary;
+      box-shadow: inset 0 4px 16px rgba(246,247,255,.6);
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: -37px;
+    width: 40px;
+    height: 250px;
+    background: url("../assets/icons/right_curb.svg") no-repeat;
+  }
+}
+.sidebar-right{
+  position: relative;
+  z-index: 999;
+  .icon-box {
+    @include flex-center;
+    @include circle(50px);
+    border: 1px solid;
+    background:  #000;
+    box-shadow: inset 0 4px 8px rgba(246,247,255,.22);
+
+    &:hover {
+      background: $primary;
+      box-shadow: inset 0 4px 16px rgba(246,247,255,.6);
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: -37px;
+    width: 40px;
+    height: 250px;
+    background: url("../assets/icons/right_curb.svg") no-repeat;
+      transform: rotate(180deg);
+      z-index: 999;
+  }
+
+}
+.sidebar-upper-right {
+@extend .sidebar-left;
+
+  &::after {
+  background: none;
+  }
+}
+@media (max-width:1400px) {
+  .banner-center-content {
+    width: 560px;
+    height: 430px;
+  }
+
+  .center-img-wrapper {
+    width: 260px;
+    height: 260px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+}
+
+/* Laptop */
+@media (max-width:1200px) {
+
+  body::before {
+    width: 420px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .banner-section::before {
+    left: 120px;
+    right: 120px;
+  }
+
+  .banner-center-content {
+    width: 480px;
+    height: 390px;
+  }
+
+  .center-img-wrapper {
+    width: 230px;
+    height: 230px;
+  }
+
+  h1 {
+    font-size: 38px;
+  }
+
+  .roadmap {
+    height: 180px;
+  }
+
+  .sidebar-left,
+  .sidebar-right {
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+    }
+  }
+}
+
+/* Tablet */
+@media (max-width:1199px) {
+
+  body::before {
+    display: none;
+  }
+
+  body::after {
+    width: 90px;
+    height: 250px;
+  }
+
+  h1 {
+    font-size: 32px;
+    text-align: center;
+  }
+
+  .banner-section {
+    height: auto;
+    min-height: 100vh;
+
+    &::before {
+      left: 60px;
+      right: 60px;
+    }
+  }
+
+  .banner-center-content {
+
+
+    &::after {
+      inset: -110px 0 0;
+    }
+  }
+
+  .car-specs {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .left,
+  .right {
+    width: 100%;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .center-img-wrapper {
+    width: 220px;
+    height: 220px;
+    order: -1;
+  }
+
+  .roadmap {
+    height: 170px;
+
+    .svg {
+      height: 170px;
+    }
+
+    .marker {
+
+      .line {
+        height: 15px;
+      }
+
+      .text h4 {
+        font-size: 12px;
+      }
+
+      .text span {
+        font-size: 10px;
+      }
+    }
+  }
+
+  .sidebar-left::after,
+  .sidebar-right::after {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width:991px) {
+
+  html,
+  body,
+  #_next {
+    overflow-x: hidden;
+  }
+
+  body::after {
+    width: 70px;
+    height: 170px;
+    top: 0;
+  }
+
+  h1 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .banner-section {
+    padding: 20px 15px;
+    min-height: auto;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .banner-center-content {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .car-specs {
+    gap: 30px;
+  }
+
+  .left,
+  .right {
+    gap: 16px;
+  }
+
+  .center-img-wrapper {
+    width: 180px;
+    height: 180px;
+  }
+
+  .roadmap {
+    position: relative;
+    height: 150px;
+
+    .svg {
+      height: 140px;
+    }
+
+    .marker {
+
+      .dot {
+        width: 12px;
+        height: 12px;
+      }
+
+      .line {
+        height: 12px;
+      }
+
+      .text {
+        margin-top: 10px;
+
+        h4 {
+          font-size: 10px;
+        }
+
+        span {
+          font-size: 8px;
+        }
+      }
+    }
+  }
+
+  .sidebar-left,
+  .sidebar-right {
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+    }
+  }
+}
+
+/* Small Mobile */
+@media (max-width:480px) {
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .banner-center-content {
+    width: 100%;
+  }
+
+  .center-img-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+
+  .roadmap {
+    height: 120px;
+
+    .svg {
+      height: 120px;
+    }
+
+    .marker {
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-width: 2px;
+      }
+
+      .line {
+        display: none;
+      }
+
+      .text {
+        h4 {
+          font-size: 9px;
+        }
+
+        span {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .sidebar-left,
+  .sidebar-right {
+
+    .icon-box {
+      width: 38px;
+      height: 38px;
+    }
+  }
+}
+
+
+
